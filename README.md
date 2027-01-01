@@ -4,28 +4,26 @@ Put a website or web app you build with Claude online. Yeppo provides the hostin
 
 ## Use it
 
-Say "put this online with Yeppo". The first time, a Yeppo page opens in your browser: sign in or make an account, and press Allow. Your first app is online free for some days, without a card; after that you choose a plan on getyeppo.com.
+1. Install the plugin and connect Yeppo: on the plugin's Connectors tab, or with `/mcp` in Claude Code. Sign in or make an account, and press Allow.
+2. Say "put this online with Yeppo". Claude sends the files of your app and gives you the link.
 
-- **In a chat or in Cowork:** connect Yeppo on the plugin's Connectors tab. Claude sends the files of your app and gives you the link.
-- **In Claude Code:** Claude runs the `yeppo` command that is part of this plugin, in your project folder. It needs Node.js 18 or newer.
+Your first app is online free for some days, without a card. After that you choose a plan on getyeppo.com.
 
-Other things to ask: "show me why my app has an error", "go back to the version before", "connect my domain example.com", "get my app on Google".
+Other things to ask: "show me why my app has an error", "go back to the version before", "connect my domain example.com", "get my app on Google", "review how my app looks".
 
-## What it runs, reads and sends
+## What works
 
-The skill `deploy` tells Claude how to work with Yeppo. There are no hooks and nothing runs by itself.
+Websites, and web apps with a Node.js server and a Postgres database. Projects that need a build step (Next.js or Vite, for example) are built in your own GitHub account, after you connect GitHub on getyeppo.com. MySQL and MongoDB are not available.
 
-The command is one readable file, `skills/deploy/scripts/yeppo.mjs`. When you ask to put a project online, it:
+## What is in it
 
-- installs the project's packages and runs its own build script on your computer
-- sends the project to your Yeppo account at getyeppo.com: the finished files, or for apps with a server the code. Files called `.env`, private keys, `.git` and `node_modules` are left out
-- copies settings that your code reads (API keys, for example) from the project's `.env` file to your app's settings on Yeppo, because the app needs them to run. `--no-env` turns this off. It never reads settings of other projects
-- writes `AGENTS.md`, `CLAUDE.md`, `yeppo.json` and entries in `.gitignore` in the project, and a report in `.yeppo/last-error.md` when something fails
-- keeps your Yeppo sign-in in the folder `.yeppo` in your home folder, readable only by you
-- saves the code in a private repository on your GitHub account, only if you connected GitHub to Yeppo
+- One skill, `deploy`: instructions that tell Claude how to work with Yeppo.
+- The Yeppo connector at `https://getyeppo.com/mcp`, the same one as in Claude's connector directory.
 
-Buying a domain, sending a newsletter, putting back an old backup and using design credits need your yes first. Payments happen on getyeppo.com in your browser.
+There are no scripts, programs or hooks, and nothing is installed on your computer.
 
-## Data
+## What is sent
 
-Everything goes to getyeppo.com, the service behind this plugin, and to nobody else from here. What Yeppo stores and for how long is in the [privacy policy](https://getyeppo.com/privacy); the rules are in the [terms](https://getyeppo.com/terms). Help: hello@getyeppo.com
+When you ask for it, Claude sends the code of your app and the settings you give it to your Yeppo account. The skill tells Claude to leave out secrets, installed packages and the git history. Buying a domain, changing your plan and paying are not possible from here: that happens on getyeppo.com in your browser. Design looks and design reviews use your Yeppo credits.
+
+Everything goes to getyeppo.com, the service behind this plugin. What Yeppo stores and for how long is in the [privacy policy](https://getyeppo.com/privacy); the rules are in the [terms](https://getyeppo.com/terms). Help: hello@getyeppo.com
