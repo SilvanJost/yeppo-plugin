@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "yeppo": { "type": "http", "url": "https://getyeppo.com/mcp" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "yeppo",
+  "displayName": "Yeppo",
+  "version": "0.4.1",
+  "description": "Put the project you're building online with Yeppo: hosting, database, settings, your own domain and GitHub, without server setup. Fixes deploy errors from plain-words explanations.",
+  "author": { "name": "Yeppo", "url": "https://getyeppo.com" },
+  "homepage": "https://getyeppo.com/connector",
+  "privacyPolicyUrl": "https://getyeppo.com/privacy",
+  "keywords": ["deploy", "hosting", "database", "domain", "vibe coding"]
+}
