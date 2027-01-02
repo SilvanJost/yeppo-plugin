@@ -11,10 +11,11 @@ Everything goes through the Yeppo connector's tools. If they are missing or ask 
 
 ## A new app
 
-1. **Look at the project.** Three kinds work:
+1. **Look at the project.** Four kinds work:
    - Plain files: an `index.html` with its CSS and JavaScript.
    - A Node.js server in plain JavaScript that starts without a build: a `package.json` with a start script. It listens on host `0.0.0.0` and on the port that the environment gives it.
-   - A project that needs a build step, such as Next.js, Vite or TypeScript: this runs through the person's own GitHub account. `create_app` says what to do when GitHub isn't connected yet. Don't rewrite a working project to avoid this.
+   - A Python web app (FastAPI, Flask, Django, Streamlit, Gradio): the .py files and a `requirements.txt`. Yeppo works out how to start it. SQLite files and uploads go in the folder from `YEPPO_DATA_DIR`. Very large packages such as PyTorch don't fit. Keep an existing Python app in Python.
+   - A project that needs a build step, such as Next.js, Vite or TypeScript: send its source as it is, without installed packages or build output. Yeppo builds it, which takes a minute or two. Don't rewrite a working project to avoid this.
 2. **Check what it needs.** Yeppo makes a Postgres database when the app uses one. MySQL and MongoDB are not available: say so before you change anything big. Data and uploaded files never go next to the code, because an update replaces that folder.
 3. **Send it.** Call `create_app` once with every file the app needs, and share the link it returns. Leave out installed packages, the git history, files that hold secrets, and build output that the project makes again.
 
@@ -39,6 +40,7 @@ Check `app_status`, open the app if you have a browser, and go through its main 
 - **Own domain:** `connect_domain` gives the records to add at the domain provider, `check_domain` looks whether they work.
 - **Google:** for public apps, `get_on_google` lists what to fix in the code. Google decides when pages show up, so never promise a date or a position.
 - **First users:** `first_users` shows tips and where the person stands. They write to people themselves.
+- **Online shop:** Yeppo has no ready-made shop yet, so say so. A small one can be built as an app with the person's own Stripe account: Stripe's hosted checkout page, prices and stock checked on the server, and orders marked as paid only by Stripe's signed webhook. The person is the seller and decides on tax, shipping and returns.
 - **Design:** `design_craft` and `motion_kit` are free. `design_look` and `review_design` use the person's Yeppo credits, so ask before each one.
 
 When Yeppo asks to confirm an email address or to choose hosting, give the person the link and say what to do there. Buying a domain, changing a plan and paying happen on getyeppo.com.

@@ -13,7 +13,7 @@ Other things to ask: "show me why my app has an error", "go back to the version 
 
 ## What works
 
-Websites, and web apps with a Node.js server and a Postgres database. Projects that need a build step (Next.js or Vite, for example) are built in your own GitHub account, after you connect GitHub on getyeppo.com. MySQL and MongoDB are not available.
+Websites, and web apps with a Node.js or Python server and a Postgres database. Projects that need a build step (Next.js or Vite, for example) are built by Yeppo. MySQL and MongoDB are not available.
 
 ## What is in it
 

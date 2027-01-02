@@ -1,11 +1,11 @@
 {
   "name": "yeppo",
   "displayName": "Yeppo",
-  "version": "0.5.2",
+  "version": "0.5.5",
   "description": "Put the website or app you build with Claude online with Yeppo: hosting, database, settings and your own domain, without server setup. Explains in plain words what to fix when something fails.",
   "author": { "name": "Yeppo", "url": "https://getyeppo.com" },
   "homepage": "https://getyeppo.com/connector",
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./icon.png",
   "documentationUrl": "https://getyeppo.com/connector",
   "supportUrl": "https://getyeppo.com/connector",
   "privacyPolicyUrl": "https://getyeppo.com/privacy",
